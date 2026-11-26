@@ -1,0 +1,83 @@
+:root {
+  --ink: #16182f; --muted: #5c6080; --paper: #f2f4fa; --card: #ffffff; --line: #d9dcea;
+  --blue: #3a32e8; --blue-ink: #ffffff; --amber: #ffb224; --red: #c8283a; --green: #13795b;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Public Sans', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #eceefc; --muted: #a1a5c9; --paper: #101226; --card: #181b36; --line: #2c3058; --blue: #7b74ff; --blue-ink: #0d0e22; --red: #ff7a88; --green: #4cd3a6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0 0 .5rem; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 1.4rem; margin-top: 2rem; }
+a { color: var(--blue); }
+main { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--card); }
+.brand { font: 800 1.35rem var(--head); color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
+.top nav { display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; }
+.top nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.top nav a.active { border-color: var(--blue); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { width: 100%; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+button { padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; font-weight: 500; }
+button.primary { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { border: 0; background: none; color: var(--blue); padding: 0; }
+label { display: block; font-weight: 500; font-size: .92rem; margin-bottom: .8rem; flex: 1; min-width: 140px; }
+label > input, label > select, label > textarea { margin-top: .25rem; font-weight: 400; }
+
+.hero { padding: 1.5rem 0 1rem; }
+.hero h1 { max-width: 16ch; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+@media (max-width: 640px) { .filters { grid-template-columns: 1fr; } }
+
+/* The one memorable element: events are ticket stubs with a perforated tear line. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; margin-top: 1rem; }
+.stub { display: flex; text-decoration: none; color: var(--ink); background: var(--card); border-radius: 10px; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.stub:hover { border-color: var(--blue); }
+.stub-date { width: 84px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--blue); color: var(--blue-ink); font-family: var(--head); position: relative; }
+.stub-date b { font-size: 2rem; line-height: 1; }
+.stub-date span { font-size: .85rem; font-weight: 600; }
+.stub-date::after { content: ''; position: absolute; right: -1px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, var(--card) 0 6px, transparent 6px 12px); }
+.stub::before, .stub::after { content: ''; position: absolute; left: 73px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); z-index: 1; }
+.stub::before { top: -12px; } .stub::after { bottom: -12px; }
+.stub-body { padding: 1rem 1.1rem; min-width: 0; }
+.stub-body h3 { font-size: 1.15rem; }
+.stub-body p { margin: .1rem 0; color: var(--muted); font-size: .92rem; }
+.stub-body .meta { color: var(--ink); font-weight: 500; margin-top: .5rem; }
+
+.meta { color: var(--muted); font-size: .9rem; margin: .1rem 0; }
+.empty { color: var(--muted); padding: 2rem 0; }
+.error { color: var(--red); font-weight: 500; }
+.ok { color: var(--green); font-weight: 500; }
+.notice { background: color-mix(in srgb, var(--amber) 25%, transparent); padding: .5rem .8rem; border-radius: 8px; }
+.pager { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 2rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; margin: .8rem 0; }
+.narrow { max-width: 420px; margin: 2rem auto; }
+.narrow .primary { width: 100%; margin: .4rem 0 .8rem; }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: flex-end; }
+.spread { justify-content: space-between; align-items: center; }
+.pill { font: 600 .75rem var(--body); padding: .15rem .5rem; border-radius: 99px; border: 1px solid var(--line); vertical-align: middle; }
+.pill.PUBLISHED { color: var(--green); border-color: var(--green); }
+
+.detail .when { font-size: 1.1rem; font-weight: 500; }
+.detail .desc { max-width: 65ch; white-space: pre-line; }
+.tiers { list-style: none; padding: 0; margin: 0; }
+.tiers li { display: grid; grid-template-columns: 1fr auto 80px auto; gap: .8rem; align-items: center; padding: .9rem 0; border-top: 1px dashed var(--line); }
+.tiers li div { display: flex; flex-direction: column; }
+.price { font: 800 1.2rem var(--head); }
+@media (max-width: 640px) { .tiers li { grid-template-columns: 1fr 1fr; } }
+
+.booking.dim { opacity: .6; }
+.booking-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.tickets { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.ticket { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .8rem; border: 1px dashed var(--line); border-radius: 8px; background: #fff; color: #16182f; }
+.qr-ph { width: 120px; height: 120px; background: var(--line); }
+code { font-size: .8rem; }
+
+@media (prefers-reduced-motion: no-preference) { .stub { transition: border-color .15s; } }
